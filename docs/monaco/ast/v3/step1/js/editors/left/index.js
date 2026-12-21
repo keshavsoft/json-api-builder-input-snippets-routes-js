@@ -6,7 +6,7 @@ const startFunc = async (initialValue = "") => {
         : JSON.stringify(initialValue ?? "", null, 2);
 
     const editor = new MonacoEditor({
-        elementId: "leftEditorId",
+        elementId: "sourceEditorId",
         language: "json",
         value
     });

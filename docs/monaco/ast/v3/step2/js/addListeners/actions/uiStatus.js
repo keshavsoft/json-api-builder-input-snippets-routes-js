@@ -7,16 +7,16 @@ export const setStatus = (text, tone = "light") => {
     badge.className = `badge rounded-pill border match-count-badge text-bg-${tone}`;
 };
 
-export const updateRightAstFooter = (text, statusText) => {
-    const footerEl = document.getElementById("rightAstFooterId");
+export const updateWorkingAstFooter = (text, statusText) => {
+    const footerEl = document.getElementById("workingAstFooterId");
     if (!footerEl) return;
     const isOk = statusText === "hooked" || statusText === "ready";
     const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";
     footerEl.innerHTML = `<span>Working AST (single source of truth)</span><span class="d-inline-flex align-items-center gap-2"><span>${countLines(text)} lines</span><span class="${statusClass}">${statusText}</span></span>`;
 };
 
-export const updateRightJsFooter = (text, statusText) => {
-    const footerEl = document.getElementById("rightJsFooterId");
+export const updateRenderedJsFooter = (text, statusText) => {
+    const footerEl = document.getElementById("renderedJsFooterId");
     if (!footerEl) return;
     const isOk = statusText === "built";
     const statusClass = isOk ? "editor-footer-status is-ok" : "editor-footer-status is-err";

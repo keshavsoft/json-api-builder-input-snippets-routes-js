@@ -1,4 +1,4 @@
-import { updateRightAstFooter } from "./uiStatus.js";
+import { updateWorkingAstFooter } from "./uiStatus.js";
 
 const replacePlaceholders = (node, replacements) => {
     const raw = JSON.stringify(node);
@@ -84,17 +84,17 @@ const hookFolderAndFile = (baseAst, baseLayout, state) => {
 const hookJsAction = (getContext) => () => {
     const { editors, state } = getContext();
     try {
-        const currentAst = JSON.parse(editors.rightAst.getValue());
-        const { hookedAst, hookedLayout } = hookFolderAndFile(currentAst, state.rightLayout, state);
-        state.rightAst = hookedAst;
-        state.rightLayout = hookedLayout;
+        const currentAst = JSON.parse(editors.workingAstEditor.getValue());
+        const { hookedAst, hookedLayout } = hookFolderAndFile(currentAst, state.workingLayout, state);
+        state.workingAst = hookedAst;
+        state.workingLayout = hookedLayout;
         const astText = JSON.stringify(hookedAst, null, 2);
-        editors.rightAst.setValue(astText);
+        editors.workingAstEditor.setValue(astText);
         const fileLabel = state.fileName === "endpoints" ? "endPoints.js" : "routes.js";
-        updateRightAstFooter(astText, "hooked");
+        updateWorkingAstFooter(astText, "hooked");
         document.getElementById("selectedKeyId").textContent = `Renderer · JS (pending: ./${state.folderName}/${fileLabel})`;
     } catch (err) {
-        updateRightAstFooter(editors.rightAst.getValue(), `error: ${err.message}`);
+        updateWorkingAstFooter(editors.workingAstEditor.getValue(), `error: ${err.message}`);
     }
 };
 

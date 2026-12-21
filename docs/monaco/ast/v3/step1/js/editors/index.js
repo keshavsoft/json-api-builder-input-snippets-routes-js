@@ -1,13 +1,13 @@
-import leftEditor from "./left/index.js";
-import rightEditor from "./right/index.js";
+import left from "./left/index.js";
+import right from "./right/index.js";
 
 const startFunc = async (initialValue = "") => {
-    const [left, right] = await Promise.all([
-        leftEditor(initialValue),
-        rightEditor("")
+    const [sourceEditor, generatedJsEditor] = await Promise.all([
+        left(initialValue),
+        right("")
     ]);
 
-    return { left, right };
+    return { sourceEditor, generatedJsEditor };
 };
 
 export default startFunc;

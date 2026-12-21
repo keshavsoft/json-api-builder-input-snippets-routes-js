@@ -6,7 +6,7 @@ const copyWithFeedback = async (text, targetEl) => {
 };
 
 const copyJsAction = (getContext) => (_event, matchElement) => {
-    copyWithFeedback(getContext().editors.rightJs.getValue(), matchElement);
+    copyWithFeedback(getContext().editors.renderedJsEditor.getValue(), matchElement);
 };
 
 export default copyJsAction;

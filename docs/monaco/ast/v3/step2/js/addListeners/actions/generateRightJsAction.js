@@ -1,18 +1,18 @@
 import printWithLayout from "../../printWithLayout.js";
-import { countLines, setStatus, updateRightJsFooter } from "./uiStatus.js";
+import { countLines, setStatus, updateRenderedJsFooter } from "./uiStatus.js";
 
 const generateRightJsAction = (getContext) => () => {
     const { editors, state } = getContext();
     try {
-        const currentAst = JSON.parse(editors.rightAst.getValue());
-        const jsCode = printWithLayout(currentAst, state.rightLayout ?? {});
-        editors.rightJs.setValue(jsCode);
+        const currentAst = JSON.parse(editors.workingAstEditor.getValue());
+        const jsCode = printWithLayout(currentAst, state.workingLayout ?? {});
+        editors.renderedJsEditor.setValue(jsCode);
         setStatus(`${countLines(jsCode)} lines`, "success");
-        updateRightJsFooter(jsCode, "built");
+        updateRenderedJsFooter(jsCode, "built");
     } catch (err) {
         setStatus("error", "danger");
-        editors.rightJs.setValue(`// Error generating JS:\n// ${err.message}`);
-        updateRightJsFooter("", "error");
+        editors.renderedJsEditor.setValue(`// Error generating JS:\n// ${err.message}`);
+        updateRenderedJsFooter("", "error");
     }
 };
 
