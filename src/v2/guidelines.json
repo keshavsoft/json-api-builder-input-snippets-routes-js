@@ -1,10 +1,12 @@
 {
   "import": {
+    "insertIndex": "knowledge?.imports?.endIndex + 1",
     "insertAfter": "imports.endIndex",
     "fallbackIndex": 0,
     "blankLinesBefore": 0
   },
   "consume": {
+    "insertIndex": "knowledge?.exports?.startIndex",
     "insertAfter": "routeCalls[scope=program].last.index",
     "fallbackBefore": "exports.defaultExport.index",
     "blankLinesBefore": 1

@@ -5,13 +5,13 @@
       "type": "ImportDefaultSpecifier",
       "local": {
         "type": "Identifier",
-        "name": "__LOCAL_NAME__"
+        "name": "poka"
       }
     }
   ],
   "source": {
     "type": "Literal",
-    "value": "__IMPORT_PATH__",
-    "raw": "\"__IMPORT_PATH__\""
+    "value": "raka",
+    "raw": "\"raka\""
   }
 }

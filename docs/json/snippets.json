@@ -2,185 +2,64 @@
   "technology": "hono",
   "guidelines": {
     "import": {
+      "insertIndex": "knowledge?.imports?.endIndex + 1",
       "insertAfter": "imports.endIndex",
       "fallbackIndex": 0,
       "blankLinesBefore": 0
     },
     "consume": {
+      "insertIndex": "knowledge?.exports?.startIndex",
       "insertAfter": "routeCalls[scope=program].last.index",
       "fallbackBefore": "exports.defaultExport.index",
       "blankLinesBefore": 1
     }
   },
-  "estree": {
-    "type": "Program",
-    "sourceType": "module",
-    "body": [
+  "import": {
+    "type": "ImportDeclaration",
+    "specifiers": [
       {
-        "type": "ImportDeclaration",
-        "specifiers": [
-          {
-            "type": "ImportSpecifier",
-            "imported": {
-              "type": "Identifier",
-              "name": "Hono"
-            },
-            "local": {
-              "type": "Identifier",
-              "name": "Hono"
-            }
-          }
-        ],
-        "source": {
-          "type": "Literal",
-          "value": "hono"
-        }
-      },
-      {
-        "type": "VariableDeclaration",
-        "kind": "const",
-        "declarations": [
-          {
-            "type": "VariableDeclarator",
-            "id": {
-              "type": "Identifier",
-              "name": "hono"
-            },
-            "init": {
-              "type": "NewExpression",
-              "callee": {
-                "type": "Identifier",
-                "name": "Hono"
-              },
-              "arguments": []
-            }
-          }
-        ]
-      },
-      {
-        "type": "ExportDefaultDeclaration",
-        "declaration": {
+        "type": "ImportDefaultSpecifier",
+        "local": {
           "type": "Identifier",
-          "name": "hono"
+          "name": "poka"
         }
       }
-    ]
-  },
-  "layout": {
-    "indent": "  ",
-    "lineEnd": "\n",
-    "leadingBlankLines": 0,
-    "trailingNewline": false,
-    "blankLinesBefore": [
-      0,
-      1,
-      1
-    ]
-  },
-  "routes": {
-    "import": {
-      "simple": {
-        "type": "ImportDeclaration",
-        "specifiers": [
-          {
-            "type": "ImportDefaultSpecifier",
-            "local": {
-              "type": "Identifier",
-              "name": "__LOCAL_NAME__"
-            }
-          }
-        ],
-        "source": {
-          "type": "Literal",
-          "value": "__IMPORT_PATH__",
-          "raw": "\"__IMPORT_PATH__\""
-        }
-      }
-    },
-    "consume": {
-      "simple": {
-        "type": "ExpressionStatement",
-        "expression": {
-          "type": "CallExpression",
-          "callee": {
-            "type": "MemberExpression",
-            "computed": false,
-            "object": {
-              "type": "Identifier",
-              "name": "hono"
-            },
-            "property": {
-              "type": "Identifier",
-              "name": "route"
-            }
-          },
-          "arguments": [
-            {
-              "type": "Literal",
-              "value": "__ROUTE_PATH__",
-              "raw": "\"__ROUTE_PATH__\""
-            },
-            {
-              "type": "Identifier",
-              "name": "__LOCAL_NAME__"
-            }
-          ],
-          "optional": false
-        }
-      }
+    ],
+    "source": {
+      "type": "Literal",
+      "value": "raka",
+      "raw": "\"raka\""
     }
   },
-  "endpoints": {
-    "import": {
-      "simple": {
-        "type": "ImportDeclaration",
-        "specifiers": [
-          {
-            "type": "ImportDefaultSpecifier",
-            "local": {
-              "type": "Identifier",
-              "name": "__LOCAL_NAME__"
-            }
-          }
-        ],
-        "source": {
+  "consume": {
+    "type": "ExpressionStatement",
+    "expression": {
+      "type": "CallExpression",
+      "callee": {
+        "type": "MemberExpression",
+        "object": {
+          "type": "Identifier",
+          "name": "hono"
+        },
+        "property": {
+          "type": "Identifier",
+          "name": "route"
+        },
+        "computed": false,
+        "optional": false
+      },
+      "arguments": [
+        {
           "type": "Literal",
-          "value": "__IMPORT_PATH__",
-          "raw": "\"__IMPORT_PATH__\""
+          "value": "/poka",
+          "raw": "\"/poka\""
+        },
+        {
+          "type": "Identifier",
+          "name": "raka"
         }
-      }
-    },
-    "consume": {
-      "simple": {
-        "type": "ExpressionStatement",
-        "expression": {
-          "type": "CallExpression",
-          "callee": {
-            "type": "MemberExpression",
-            "computed": false,
-            "object": {
-              "type": "Identifier",
-              "name": "hono"
-            },
-            "property": {
-              "type": "Identifier",
-              "name": "route"
-            }
-          },
-          "arguments": [
-            {
-              "type": "Literal",
-              "value": "__ROUTE_PATH__",
-              "raw": "\"__ROUTE_PATH__\""
-            },
-            {
-              "type": "Identifier",
-              "name": "__LOCAL_NAME__"
-            }
-          ],
-          "optional": false
-        }
-      }
+      ],
+      "optional": false
     }
   }
 }
